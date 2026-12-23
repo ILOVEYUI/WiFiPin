@@ -21,6 +21,30 @@ class Design extends Activity {
       AMBER = 0xff995318;
   static final int MATCH = -1, WRAP = -2;
 
+  String securityLabel(int type) {
+    switch (type) {
+      case Net.OPEN:
+        return getString(R.string.open_security);
+      case Net.OWE:
+        return getString(R.string.enhanced_open);
+      case Net.PSK:
+        return "WPA2";
+      case Net.SAE:
+        return "WPA3";
+      default:
+        return getString(R.string.read_only);
+    }
+  }
+
+  String details(Net.Point p) {
+    String band = p.band();
+    StringBuilder text =
+        new StringBuilder(band.isEmpty() ? getString(R.string.band_unknown) : band);
+    if (p.channel() > 0) text.append(" · ").append(getString(R.string.channel, p.channel()));
+    if (p.signal < 0 && p.signal > -120) text.append(" · ").append(p.signal).append(" dBm");
+    return text.toString();
+  }
+
   int d(float n) {
     return Math.round(n * getResources().getDisplayMetrics().density);
   }
@@ -219,7 +243,7 @@ class Design extends Activity {
       new AlertDialog.Builder(this)
           .setTitle(title)
           .setMessage(text)
-          .setPositiveButton("知道了", null)
+          .setPositiveButton(R.string.ok, null)
           .show();
   }
 }

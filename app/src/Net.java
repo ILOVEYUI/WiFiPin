@@ -61,21 +61,6 @@ final class Net {
     }
   }
 
-  static String label(int t) {
-    switch (t) {
-      case OPEN:
-        return "开放";
-      case OWE:
-        return "增强开放";
-      case PSK:
-        return "WPA2";
-      case SAE:
-        return "WPA3";
-      default:
-        return "只读";
-    }
-  }
-
   static boolean keyed(int t) {
     return t == PSK || t == SAE;
   }
@@ -196,7 +181,7 @@ final class Net {
     }
 
     String band() {
-      return freq >= 5925 ? "6 GHz" : freq >= 4900 ? "5 GHz" : freq >= 2400 ? "2.4 GHz" : "频段未知";
+      return freq >= 5925 ? "6 GHz" : freq >= 4900 ? "5 GHz" : freq >= 2400 ? "2.4 GHz" : "";
     }
 
     int channel() {
@@ -207,14 +192,6 @@ final class Net {
               : freq >= 5955
                   ? (freq - 5950) / 5
                   : freq >= 5000 ? (freq - 5000) / 5 : freq >= 2412 ? (freq - 2407) / 5 : 0;
-    }
-
-    String details() {
-      return freq == 0
-          ? "频段未知"
-          : band()
-              + (channel() > 0 ? "   ·   信道 " + channel() : "")
-              + (signal < 0 && signal > -120 ? "   ·   " + signal + " dBm" : "");
     }
   }
 

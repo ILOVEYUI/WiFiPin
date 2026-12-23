@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">WiFiPin</string>
+
+    <string name="grant_missing">Shizuku access not granted</string>
+    <string name="grant_missing_info">You can still save through Android settings. To read a saved pin, allow WiFiPin in Shizuku’s list of authorized apps.</string>
+    <string name="access_denied">Access denied. Check that Shizuku has granted WiFiPin access.</string>
+    <string name="probe_failed">Wi-Fi commands are unavailable. Check that Shizuku is running, then reconnect.</string>
+    <string name="reconnect">The connection changed. Reconnect to continue.</string>
+    <string name="timeout">The Wi-Fi check timed out. Reconnect to try again.</string>
+    <string name="use_shizuku">Use Shizuku</string>
+    <string name="shizuku_instructions">Use Shizuku to update saved Wi-Fi networks. Pair through wireless debugging, start Shizuku, then return here to grant access.\n\nAfter rebooting, you may need to restart Shizuku to make changes. Existing pins do not require it to keep running.</string>
+    <string name="cancel">Cancel</string>
+    <string name="open_shizuku">Open Shizuku</string>
+    <string name="shizuku_missing">Shizuku not found</string>
+    <string name="shizuku_install">Install Shizuku or use Android settings to save the network.</string>
+    <string name="grant_error">Unable to request access</string>
+    <string name="grant_manually">Allow WiFiPin in Shizuku’s list of authorized apps, then return here.</string>
+    <string name="settings_error">Unable to open settings</string>
+    <string name="settings_manually">Open the corresponding page in your phone’s settings.</string>
+
+    <string name="scan_permission">Find access points</string>
+    <string name="scan_permission_info">Android requires precise location access to read BSSIDs in standard mode. Only matching access points are shown. Scan history is never saved. You can also use Shizuku.</string>
+    <string name="not_now">Not now</string>
+    <string name="app_settings">App settings</string>
+    <string name="read_failed">Could not read the network. Check Shizuku or switch to Android settings.</string>
+
+    <string name="help">Help</string>
+    <string name="current_wifi">Current Wi-Fi</string>
+    <string name="pinned">Pinned</string>
+    <string name="automatic">Auto roaming</string>
+    <string name="connected">Connected</string>
+    <string name="pending">Pending</string>
+    <string name="reading">Reading the current network…</string>
+    <string name="grant_to_read">Grant access to detect your Wi-Fi</string>
+    <string name="no_connection">No active Wi-Fi connection found</string>
+    <string name="saved_pin">Saved pin</string>
+    <string name="unavailable">Unavailable</string>
+    <string name="needs_shizuku">Requires Shizuku</string>
+    <string name="shizuku_connected">Shizuku connected</string>
+    <string name="connecting">Connecting…</string>
+    <string name="retry_shizuku">Retry Shizuku</string>
+    <string name="authorize_shizuku">Authorize Shizuku</string>
+    <string name="enable_shizuku">Start Shizuku</string>
+    <string name="wifi_settings">Wi-Fi settings</string>
+    <string name="ap_count">Access points (%1$d)</string>
+
+    <string name="choose_ap">Choose an access point</string>
+    <string name="refreshing">Refreshing…</string>
+    <string name="allow_scan">Allow scan</string>
+    <string name="location_on">Enable location</string>
+    <string name="refresh">Refresh</string>
+    <string name="connect_first">Connect to Wi-Fi and refresh</string>
+    <string name="access_first">Allow access to Wi-Fi details</string>
+    <string name="connect_tip">Connect to the Wi-Fi network you want to manage in Settings. If a pinned access point is offline, make sure you know the password before forgetting the network and joining it again.</string>
+    <string name="access_tip">Authorize Shizuku to view and edit saved connections. To see matching access points without Shizuku, tap “Allow scan”, grant precise location while using the app and turn on location services.</string>
+    <string name="unsupported">This network uses enterprise authentication, legacy encryption or an unknown security type. The connection is read-only.</string>
+    <string name="different_pin">The current address differs from the saved pin. Turn Wi-Fi off and on, then refresh.</string>
+    <string name="one_ap">Only one access point found. Move closer to another and refresh.</string>
+    <string name="enter_manually">＋ Enter BSSID manually</string>
+    <string name="network_tip">Only this network will change. Verify the address even if the name matches. You may lose your connection outside the pinned access point’s range.</string>
+
+    <string name="auto_info">Let your phone choose the access point</string>
+    <string name="not_scanned">Not scanned yet</string>
+    <string name="not_found">Not detected</string>
+    <string name="current_details">Current · %1$s</string>
+    <string name="pinned_details">Pinned · %1$s</string>
+    <string name="privacy">On device only. No scan history is saved.</string>
+    <string name="not_editable">This network cannot be edited</string>
+    <string name="method_system">Android settings</string>
+    <string name="method_summary">%1$s · %2$s   ›</string>
+    <string name="saving">Saving…</string>
+    <string name="waiting">Waiting for Wi-Fi</string>
+    <string name="view_only">View only</string>
+    <string name="auto_enabled">Auto roaming enabled</string>
+    <string name="restore_auto">Restore auto roaming</string>
+    <string name="already_pinned">Already pinned</string>
+    <string name="pin_current">Pin current access point</string>
+    <string name="pin_selected">Pin selected access point</string>
+
+    <string name="mode_shizuku">Edit saved networks with Shizuku</string>
+    <string name="mode_system">Save through Android settings</string>
+    <string name="mode_help">How to switch without Shizuku</string>
+    <string name="choose_method">Choose how to save</string>
+    <string name="system_title">Save through Android</string>
+    <string name="system_info">Android may skip updates to an existing network. If Android says the network already exists, use Shizuku to edit it directly.\n\nIf your pinned access point is offline, check that you know the password before forgetting and rejoining the network. Forgetting it clears its custom settings.</string>
+    <string name="help_body">1  Find access points\nConnect to Wi-Fi. Authorize Shizuku or grant precise location and enable location services. WiFiPin lists matching access points with compatible security.\n\n2  Pin or switch\nChoose a trusted address and confirm. Use Shizuku to edit saved networks. The app does not store passwords. Support for WPA2 and WPA3 Personal, Open and Enhanced Open depends on your device.\n\n3  Verify or unpin\nTurn Wi-Fi off and on. Compare the live address with the saved pin. To remove a pin, select “Auto roaming”. If the access point is offline, check that you know the password before forgetting and rejoining the network.\n\nSwitching networks clears unsaved selections. Saved pins stay with their respective networks.</string>
+
+    <string name="enter_bssid">Enter a BSSID</string>
+    <string name="select">Select</string>
+    <string name="invalid_bssid">Enter six pairs of hexadecimal digits</string>
+    <string name="wrong_network">This address belongs to another network or uses different security</string>
+    <string name="changed">Connection changed</string>
+    <string name="changed_info">Nothing was saved. Check which Wi-Fi network you are on, then choose again.</string>
+    <string name="auto_choice">Let the phone choose automatically</string>
+    <string name="unseen">This address was not detected. A wrong or out-of-range address may disconnect your phone.</string>
+    <string name="using_shizuku">Shizuku will update and verify the saved settings.</string>
+    <string name="using_system">Confirm in Android settings. If the network already exists, use Shizuku instead.</string>
+    <string name="password_note">Enter the Wi-Fi password. An incorrect password can prevent reconnection. WiFiPin does not store it.</string>
+    <string name="password_hint">Wi-Fi password</string>
+    <string name="open_warning">This network has no password. Verify that you trust the access point.</string>
+    <string name="pin_title">Pin access point</string>
+    <string name="change_method">Method</string>
+    <string name="save">Save</string>
+    <string name="proceed">Continue</string>
+    <string name="password_length">Use %1$d to 63 printable ASCII characters</string>
+    <string name="no_system">Android settings unavailable</string>
+    <string name="prefer_shizuku">Use Shizuku to edit this saved network.</string>
+
+    <string name="verified">Saved and verified</string>
+    <string name="saved_auto">%1$s\nAuto roaming is back on.\n\nTurn Wi-Fi off and on, then check the live connection at the top.</string>
+    <string name="saved_address">%1$s\nPinned to %2$s.\n\nTurn Wi-Fi off and on, then check the live connection at the top.</string>
+    <string name="unchanged">No changes made</string>
+    <string name="profile_missing">Could not read the saved configuration. Check that the network is saved and that Shizuku access is granted.</string>
+    <string name="mismatch">The network name or security type does not match. Refresh the list and choose again.</string>
+    <string name="not_verified">Save not verified</string>
+    <string name="verify_failed">Check the saved pin. If it did not change, check the security type, Shizuku access and Wi-Fi password.</string>
+    <string name="system_accepted">Android accepted the request</string>
+    <string name="system_result">Requested setting: %1$s. Turn Wi-Fi off and on to check the live connection. Use Shizuku to verify the saved pin.</string>
+    <string name="exists">Network already exists</string>
+    <string name="skipped">Android skipped this update. Use Shizuku to edit the saved connection directly.</string>
+    <string name="back">Back</string>
+    <string name="more">Help</string>
+    <string name="via_shizuku">Use Shizuku</string>
+    <string name="canceled">The request was canceled or unsupported. Try again with Shizuku.</string>
+
+    <string name="ok">OK</string>
+    <string name="open_security">Open</string>
+    <string name="enhanced_open">Enhanced Open</string>
+    <string name="read_only">Read-only</string>
+    <string name="band_unknown">Unknown band</string>
+    <string name="channel">Channel %1$d</string>
+    <string name="check_label">Read-only connection check</string>
+</resources>

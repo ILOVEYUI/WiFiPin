@@ -8,9 +8,21 @@
 
 **[下载 Android 安装包](https://github.com/ILOVEYUI/WiFiPin/releases/latest)** · [图文说明书 PDF](docs/WiFiPin-zh-CN.pdf) · [Shizuku 官方下载](https://shizuku.rikka.app/zh-hans/download/)
 
+<p align="center">
+  <img src="docs/ui-zh.png" width="30%" alt="WiFiPin · 简体中文">
+  <img src="docs/ui-tw.png" width="30%" alt="WiFiPin · 繁體中文">
+  <img src="docs/ui-en.png" width="30%" alt="WiFiPin · 英文">
+</p>
+
+## 界面语言
+
+从 2.1.0 开始，WiFiPin 默认跟随手机系统语言，支持简体中文、繁体中文和英文。系统语言列表中没有受支持的语言时，界面使用英文。切换语言不会更改已保存的 Wi-Fi 设置，网络名和 BSSID 按原样显示。
+
+Android 13 及以上版本还可以在手机设置中搜索「应用语言」，单独为 WiFiPin 选择语言。想恢复自动切换时，选择「系统默认」。具体入口因手机品牌而异。
+
 ## 开始使用
 
-适用于 Android 11 及以上版本。应用界面为简体中文。修改已有的 Wi-Fi 配置推荐搭配 **Shizuku 13.6.0**，无需 Root。设备系统需要支持指定 BSSID。
+适用于 Android 11 及以上版本。修改已有的 Wi-Fi 配置推荐搭配 **Shizuku 13.6.0**，无需 Root。设备系统需要支持指定 BSSID。
 
 1. 安装 WiFiPin，先在系统设置里连接需要管理的 Wi-Fi。
 2. 按 [Shizuku 官方手册](https://shizuku.rikka.app/zh-hans/guide/setup/) 完成无线调试配对，点「启动」。看到「Shizuku 正在运行」后回到 WiFiPin，点「授权 Shizuku」。
@@ -56,7 +68,7 @@ WiFiPin 未声明 `INTERNET` 权限，不上传扫描结果，不保存输入的
 ./build.ps1
 ```
 
-- `test.ps1` 运行离线逻辑测试，无需手机。`prepare.ps1` 下载并核对 Android SDK 和依赖文件的 SHA-256。`build.ps1` 编译、签名、校验并生成 `build/WiFiPin.apk`。
+- `test.ps1` 运行离线逻辑测试，核对各语言的条目和格式占位符，无需手机。`prepare.ps1` 下载并核对 Android SDK 和依赖文件的 SHA-256。`build.ps1` 编译、签名、校验并生成 `build/WiFiPin.apk`。
 - 首次构建会生成本地签名文件。请将 `signing/app.p12` 与 `signing/build.pass` 一起安全备份，勿提交或分享。也可用 `./build.ps1 -SigningDir <私有目录>` 指定路径。自行签名的 APK 无法覆盖签名不同的安装包。
 - 公开版包名为 `io.github.iloveyui.wifipin`，与早期内部构建独立安装。两个应用修改的是同一台手机的系统 Wi-Fi 设置。
 

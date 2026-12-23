@@ -67,7 +67,8 @@ public final class MainActivity extends Design {
                 if (result == PackageManager.PERMISSION_GRANTED) bind();
                 else {
                   render();
-                  showMessage("未授权 Shizuku", "仍可使用系统确认方式保存。需要读取固定配置时，可在 Shizuku 的授权管理中允许本应用。");
+                  showMessage(
+                      getString(R.string.grant_missing), getString(R.string.grant_missing_info));
                 }
               });
 
@@ -190,9 +191,9 @@ public final class MainActivity extends Design {
             AccessService access = new AccessService(handle);
             access.probe();
           } catch (SecurityException e) {
-            reason = "访问被拒绝。请确认 Shizuku 已授权 WiFiPin。";
+            reason = getString(R.string.access_denied);
           } catch (Exception e) {
-            reason = "无法读取系统 Wi-Fi 命令。请确认 Shizuku 正在运行并重新连接。";
+            reason = getString(R.string.probe_failed);
           }
           String error = reason;
           ui.post(
@@ -206,7 +207,7 @@ public final class MainActivity extends Design {
                 } else {
                   peer = null;
                   serviceIssue = true;
-                  connectionHint = error.isEmpty() ? "连接状态改变，请重新连接。" : error;
+                  connectionHint = error.isEmpty() ? getString(R.string.reconnect) : error;
                 }
                 render();
               });
@@ -217,7 +218,7 @@ public final class MainActivity extends Design {
             bindAttempt++;
             connecting = false;
             serviceIssue = true;
-            connectionHint = "读取 Wi-Fi 命令超时，请重新连接。";
+            connectionHint = getString(R.string.timeout);
             render();
           }
         },
@@ -232,20 +233,20 @@ public final class MainActivity extends Design {
     }
     if (!server()) {
       new AlertDialog.Builder(this)
-          .setTitle("使用 Shizuku")
-          .setMessage(
-              "修改已保存的 Wi-Fi 时，推荐使用 Shizuku。先通过无线调试配对并启动服务，再返回这里授权。手机重启后，修改前可能需要重新启动服务。\n\n"
-                  + "已保存的固定设置不依赖服务常驻。")
-          .setNegativeButton("取消", null)
+          .setTitle(R.string.use_shizuku)
+          .setMessage(R.string.shizuku_instructions)
+          .setNegativeButton(R.string.cancel, null)
           .setPositiveButton(
-              "打开 Shizuku",
+              R.string.open_shizuku,
               (d, w) -> {
                 Intent i =
                     getPackageManager().getLaunchIntentForPackage("moe.shizuku.privileged.api");
                 if (i != null) {
                   pendingAuth = true;
                   open(i);
-                } else showMessage("未找到 Shizuku", "请先安装 Shizuku，或直接使用系统确认页。");
+                } else
+                  showMessage(
+                      getString(R.string.shizuku_missing), getString(R.string.shizuku_install));
               })
           .show();
       return;
@@ -254,7 +255,7 @@ public final class MainActivity extends Design {
       if (allowed()) bind();
       else Shizuku.requestPermission(SHIZ);
     } catch (Throwable e) {
-      showMessage("暂时无法授权", "请在 Shizuku 的授权管理中允许 WiFiPin，然后返回此页面。");
+      showMessage(getString(R.string.grant_error), getString(R.string.grant_manually));
     }
   }
 
@@ -275,7 +276,7 @@ public final class MainActivity extends Design {
     try {
       startActivity(i);
     } catch (Exception e) {
-      showMessage("无法打开", "请从手机设置手动进入对应页面。");
+      showMessage(getString(R.string.settings_error), getString(R.string.settings_manually));
     }
   }
 
@@ -312,11 +313,11 @@ public final class MainActivity extends Design {
         return;
       }
       new AlertDialog.Builder(this)
-          .setTitle("获取接入点列表")
-          .setMessage("Android 规定读取 BSSID 需要精确位置权限。授权后只显示与当前网络匹配的接入点，不保存扫描记录。也可以启用 Shizuku 读取。")
-          .setNegativeButton("暂不开启", null)
+          .setTitle(R.string.scan_permission)
+          .setMessage(R.string.scan_permission_info)
+          .setNegativeButton(R.string.not_now, null)
           .setPositiveButton(
-              "应用设置",
+              R.string.app_settings,
               (d, w) ->
                   open(
                       new Intent(
@@ -363,7 +364,7 @@ public final class MainActivity extends Design {
                 if (unavailable) {
                   peer = null;
                   serviceIssue = true;
-                  connectionHint = "读取失败。请检查 Shizuku 服务，或切换为系统确认。";
+                  connectionHint = getString(R.string.read_failed);
                 }
                 if (!picked || !snap.permits(target)) {
                   target = snap.defaultTarget();
@@ -384,9 +385,9 @@ public final class MainActivity extends Design {
     marks.clear();
     ids.clear();
     LinearLayout top = box(true);
-    flex(top, label("WiFiPin", 23, INK, true));
+    flex(top, label(getString(R.string.app_name), 23, INK, true));
     Glyph help = new Glyph("help", MUTED);
-    help.setContentDescription("使用说明");
+    help.setContentDescription(getString(R.string.help));
     pad(help, 9, 9);
     action(help, PAPER, 21, 0, this::help);
     add(top, help, d(44), d(44), 0, 0);
@@ -396,7 +397,7 @@ public final class MainActivity extends Design {
     Panel panel = new Panel();
     stack(content, panel, 10);
     LinearLayout network = box(true);
-    TextView name = label(live ? snap.name : "当前 Wi-Fi", 23, WHITE, true);
+    TextView name = label(live ? snap.name : getString(R.string.current_wifi), 23, WHITE, true);
     name.setSingleLine(true);
     name.setEllipsize(TextUtils.TruncateAt.END);
     name.setAutoSizeTextTypeUniformWithConfiguration(
@@ -405,8 +406,12 @@ public final class MainActivity extends Design {
     smallGap(network, 8);
     String state =
         live
-            ? (snap.live.equals(snap.pin) ? "已固定" : Net.AUTO.equals(snap.pin) ? "自动漫游" : "已连接")
-            : "待读取";
+            ? (snap.live.equals(snap.pin)
+                ? getString(R.string.pinned)
+                : Net.AUTO.equals(snap.pin)
+                    ? getString(R.string.automatic)
+                    : getString(R.string.connected))
+            : getString(R.string.pending);
     add(
         network,
         badge(state, live ? LIME : 0x25ffffff, live ? 0xff085643 : WHITE),
@@ -423,26 +428,37 @@ public final class MainActivity extends Design {
       if (current != null)
         stack(
             panel,
-            label(Net.label(snap.security) + "   ·   " + current.details(), 13, 0xffcbe6ed, false),
+            label(
+                securityLabel(snap.security) + "   ·   " + details(current), 13, 0xffcbe6ed, false),
             5);
     } else {
       String msg =
           connecting || !looked
-              ? "正在读取当前网络…"
-              : (!fine() && !enhanced) ? "授权后自动识别当前 Wi-Fi" : "暂未读到有效的 Wi-Fi 连接";
+              ? getString(R.string.reading)
+              : (!fine() && !enhanced)
+                  ? getString(R.string.grant_to_read)
+                  : getString(R.string.no_connection);
       stack(panel, label(msg, 15, WHITE, true), 12);
     }
     View divider = new View(this);
     divider.setBackgroundColor(0x3affffff);
     add(panel, divider, MATCH, d(1), 0, 15);
     LinearLayout pin = box(true);
-    add(pin, label("系统固定", 12, 0xffc1e1e5, false), WRAP, WRAP, 0, 0);
+    add(pin, label(getString(R.string.saved_pin), 12, 0xffc1e1e5, false), WRAP, WRAP, 0, 0);
     smallGap(pin, 10);
     TextView val =
         snap.pin.isEmpty()
-            ? label(!live ? "—" : enhanced ? "未读到配置" : "需 Shizuku 读取", 13, WHITE, false)
+            ? label(
+                !live
+                    ? "—"
+                    : enhanced
+                        ? getString(R.string.unavailable)
+                        : getString(R.string.needs_shizuku),
+                13,
+                WHITE,
+                false)
             : Net.AUTO.equals(snap.pin)
-                ? label("自动漫游", 13, WHITE, true)
+                ? label(getString(R.string.automatic), 13, WHITE, true)
                 : idLabel(snap.pin, 14, WHITE);
     val.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
     flex(pin, val);
@@ -451,27 +467,46 @@ public final class MainActivity extends Design {
     TextView auth =
         button(
             enhanced
-                ? "Shizuku 已连接"
+                ? getString(R.string.shizuku_connected)
                 : connecting
-                    ? "正在连接…"
-                    : serviceIssue ? "重试 Shizuku" : server() ? "授权 Shizuku" : "启用 Shizuku",
+                    ? getString(R.string.connecting)
+                    : serviceIssue
+                        ? getString(R.string.retry_shizuku)
+                        : server()
+                            ? getString(R.string.authorize_shizuku)
+                            : getString(R.string.enable_shizuku),
             enhanced ? MINT : WHITE,
             JADE,
             this::authorize);
     flex(bar, auth);
     smallGap(bar, 10);
     flex(
-        bar, button("Wi-Fi 设置", WHITE, INK, () -> open(new Intent(Settings.ACTION_WIFI_SETTINGS))));
+        bar,
+        button(
+            getString(R.string.wifi_settings),
+            WHITE,
+            INK,
+            () -> open(new Intent(Settings.ACTION_WIFI_SETTINGS))));
     stack(content, bar, 11);
     if (!enhanced && serviceIssue && !connectionHint.isEmpty())
       stack(content, label(connectionHint, 13, AMBER, false), 8);
     LinearLayout header = box(true);
-    flex(header, label(live ? "同名接入点  " + snap.points.size() : "选择接入点", 18, INK, true));
+    flex(
+        header,
+        label(
+            live ? getString(R.string.ap_count, snap.points.size()) : getString(R.string.choose_ap),
+            18,
+            INK,
+            true));
     TextView refresh =
         button(
             busy
-                ? "正在刷新…"
-                : !enhanced && !fine() ? "允许扫描" : !enhanced && !location() ? "开启定位" : "刷新列表",
+                ? getString(R.string.refreshing)
+                : !enhanced && !fine()
+                    ? getString(R.string.allow_scan)
+                    : !enhanced && !location()
+                        ? getString(R.string.location_on)
+                        : getString(R.string.refresh),
             PAPER,
             JADE,
             this::scan);
@@ -483,20 +518,24 @@ public final class MainActivity extends Design {
       info.setBackground(shape(WHITE, 16, RULE));
       pad(info, 17, 18);
       boolean access = enhanced || fine();
-      stack(info, label(access ? "连接 Wi-Fi 后刷新" : "先允许读取连接", 17, INK, true), 0);
-      String why =
-          access
-              ? "请在手机设置中连接要管理的 Wi-Fi。若之前固定的接入点已离线，确认知道密码后可在系统里忽略该网络并重新加入。"
-              : "授权 Shizuku 可读取并修改已保存的连接。也可以点“允许扫描”，在使用期间授权精确位置并打开定位，查看同名接入点。";
+      stack(
+          info,
+          label(
+              access ? getString(R.string.connect_first) : getString(R.string.access_first),
+              17,
+              INK,
+              true),
+          0);
+      String why = access ? getString(R.string.connect_tip) : getString(R.string.access_tip);
       stack(info, label(why, 14, MUTED, false), 10);
       stack(content, info, 6);
     } else {
       if (!snap.supported())
-        stack(content, label("该网络使用企业认证、旧式加密或无法确认安全类型。仅显示当前连接，不修改配置。", 13, AMBER, false), 3);
+        stack(content, label(getString(R.string.unsupported), 13, AMBER, false), 3);
       else if (!snap.pin.isEmpty() && !Net.AUTO.equals(snap.pin) && !snap.pin.equals(snap.live))
-        stack(content, label("当前连接与固定地址不同。请先开关一次手机 Wi-Fi，再刷新核对。", 13, AMBER, false), 3);
+        stack(content, label(getString(R.string.different_pin), 13, AMBER, false), 3);
       else if (!busy && snap.points.size() == 1)
-        stack(content, label("只发现一个接入点。靠近其他接入点后可刷新。", 13, MUTED, false), 2);
+        stack(content, label(getString(R.string.one_ap), 13, MUTED, false), 2);
       LinkedHashMap<String, Net.Point> all = new LinkedHashMap<>();
       all.put(snap.live, snap.points.get(snap.live));
       if (!snap.pin.isEmpty() && !Net.AUTO.equals(snap.pin))
@@ -508,8 +547,8 @@ public final class MainActivity extends Design {
       for (Map.Entry<String, Net.Point> e : all.entrySet()) row(e.getKey(), e.getValue());
       if (snap.supported()) {
         row(Net.AUTO, null);
-        stack(content, button("＋  手动输入 BSSID", SOFT, JADE, this::manual), 11);
-        stack(content, label("只修改当前网络。同名不代表可信，请核对地址。离开固定接入点的覆盖范围后可能掉线。", 12, MUTED, false), 12);
+        stack(content, button(getString(R.string.enter_manually), SOFT, JADE, this::manual), 11);
+        stack(content, label(getString(R.string.network_tip), 12, MUTED, false), 12);
       }
     }
     detail = label("", 13, JADE, false);
@@ -537,13 +576,20 @@ public final class MainActivity extends Design {
     smallGap(tile, 11);
     LinearLayout texts = box(false);
     flex(tile, texts);
-    stack(texts, auto ? label("自动漫游", 16, INK, true) : idLabel(addr, 16, INK), 0);
+    stack(
+        texts,
+        auto ? label(getString(R.string.automatic), 16, INK, true) : idLabel(addr, 16, INK),
+        0);
     String sub =
         auto
-            ? "解除限制，由手机选择接入点"
-            : p == null ? (!ready() && !fine() ? "尚未扫描" : "手机暂未搜到") : p.details();
-    if (!auto && addr.equals(snap.live)) sub = "当前  ·  " + sub;
-    else if (!auto && addr.equals(snap.pin)) sub = "固定  ·  " + sub;
+            ? getString(R.string.auto_info)
+            : p == null
+                ? (!ready() && !fine()
+                    ? getString(R.string.not_scanned)
+                    : getString(R.string.not_found))
+                : details(p);
+    if (!auto && addr.equals(snap.live)) sub = getString(R.string.current_details, sub);
+    else if (!auto && addr.equals(snap.pin)) sub = getString(R.string.pinned_details, sub);
     stack(texts, label(sub, 12, MUTED, false), 5);
     smallGap(tile, 6);
     Glyph mark = new Glyph("circle", MUTED);
@@ -577,25 +623,34 @@ public final class MainActivity extends Design {
       marks.set(i, newMark);
       add(tile, newMark, d(24), d(24), 0, 0);
     }
-    String summary = Net.AUTO.equals(target) ? "自动漫游" : target;
+    String summary = Net.AUTO.equals(target) ? getString(R.string.automatic) : target;
     detail.setText(
         !snap.connected()
-            ? "仅在本机处理，不保留扫描记录"
+            ? getString(R.string.privacy)
             : !snap.supported()
-                ? "不支持修改此网络"
-                : (ready() && !preferSystem ? "Shizuku  ·  " : "系统确认  ·  ") + summary + "   ›");
+                ? getString(R.string.not_editable)
+                : getString(
+                    R.string.method_summary,
+                    ready() && !preferSystem ? "Shizuku" : getString(R.string.method_system),
+                    summary));
     detail.setEnabled(snap.supported());
     boolean equal = target.equals(snap.pin);
     String action =
         writing
-            ? "正在保存…"
+            ? getString(R.string.saving)
             : !snap.connected()
-                ? "等待连接 Wi-Fi"
+                ? getString(R.string.waiting)
                 : !snap.supported()
-                    ? "仅查看"
+                    ? getString(R.string.view_only)
                     : Net.AUTO.equals(target)
-                        ? (equal ? "已恢复自动漫游" : "恢复自动漫游")
-                        : equal ? "已固定到此接入点" : target.equals(snap.live) ? "固定当前接入点" : "固定到此接入点";
+                        ? (equal
+                            ? getString(R.string.auto_enabled)
+                            : getString(R.string.restore_auto))
+                        : equal
+                            ? getString(R.string.already_pinned)
+                            : target.equals(snap.live)
+                                ? getString(R.string.pin_current)
+                                : getString(R.string.pin_selected);
     apply.setText(action);
     boolean enabled = !writing && !busy && !connecting && !equal && snap.permits(target);
     apply.setEnabled(enabled);
@@ -604,9 +659,13 @@ public final class MainActivity extends Design {
 
   private void method() {
     if (writing) return;
-    String[] modes = {"Shizuku 直接修改已有连接", "系统确认添加网络", "不用 Shizuku 如何更换？"};
+    String[] modes = {
+      getString(R.string.mode_shizuku),
+      getString(R.string.mode_system),
+      getString(R.string.mode_help)
+    };
     new AlertDialog.Builder(this)
-        .setTitle("选择保存方式")
+        .setTitle(R.string.choose_method)
         .setItems(
             modes,
             (dlg, index) -> {
@@ -618,28 +677,22 @@ public final class MainActivity extends Design {
               if (!preferSystem && !ready()) authorize();
               else render();
             })
-        .setNegativeButton("取消", null)
+        .setNegativeButton(R.string.cancel, null)
         .show();
   }
 
   private void fallback() {
-    showMessage(
-        "系统确认方式",
-        "此方式会打开 Android 的 Wi-Fi 保存页面。部分系统会跳过同名网络的更新。若提示已存在，请使用 Shizuku 直接修改。\n\n"
-            + "若原来固定的接入点已离线，请确认知道密码后再从手机设置忽略该网络，重新加入即可恢复自动选择。忽略网络会清除它的自定义设置。");
+    showMessage(getString(R.string.system_title), getString(R.string.system_info));
   }
 
   private void help() {
-    showMessage(
-        "WiFiPin 2.0.0",
-        "1    自动识别\n"
-            + "先连接要管理的 Wi-Fi。授权 Shizuku 或允许精确位置并开启定位，即可查看当前地址与同名接入点。与当前安全类型不匹配的地址会被过滤。\n\n"
-            + "2    固定或更换\n"
-            + "选中一个可信地址后确认保存。修改已有网络推荐使用 Shizuku。应用不保存密码。支持普通 WPA2、WPA3"
-            + " 个人网络、开放网络及增强开放网络，具体以设备支持为准。\n\n"
-            + "3    确认与恢复\n"
-            + "开关一次 Wi-Fi，核对顶部实际连接和系统固定地址。想解除时选“自动漫游”。如果固定的接入点离线，确认知道密码后再从系统设置忽略并重新加入此网络。\n\n"
-            + "换到不同 Wi-Fi 后，列表和未提交的选择会重置。之前的固定设置仍保存在各自的系统网络配置中。");
+    String title = getString(R.string.app_name);
+    try {
+      title += " " + getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+    } catch (PackageManager.NameNotFoundException ignored) {
+      // The app name is still available.
+    }
+    showMessage(title, getString(R.string.help_body));
   }
 
   private EditText input(String hint, boolean secret) {
@@ -658,6 +711,25 @@ public final class MainActivity extends Design {
     return v;
   }
 
+  // Keep localized errors below the field instead of covering the dialog buttons.
+  private TextView inlineError(LinearLayout group, EditText field) {
+    TextView error = label("", 13, AMBER, false);
+    error.setVisibility(View.GONE);
+    error.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+    stack(group, error, 5);
+    field.addTextChangedListener(
+        new TextWatcher() {
+          public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+          public void onTextChanged(CharSequence s, int start, int before, int count) {}
+
+          public void afterTextChanged(Editable s) {
+            error.setVisibility(View.GONE);
+          }
+        });
+    return error;
+  }
+
   private void manual() {
     if (writing || !snap.supported()) return;
     final Net.Snapshot expected = snap;
@@ -666,12 +738,13 @@ public final class MainActivity extends Design {
     wrapper.setPadding(d(22), d(8), d(22), 0);
     stack(wrapper, label(expected.name, 15, JADE, true), 0);
     stack(wrapper, field, 5);
+    TextView error = inlineError(wrapper, field);
     AlertDialog a =
         new AlertDialog.Builder(this)
-            .setTitle("输入 BSSID")
+            .setTitle(R.string.enter_bssid)
             .setView(wrapper)
-            .setNegativeButton("取消", null)
-            .setPositiveButton("选择", null)
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.select, null)
             .create();
     a.show();
     a.getButton(-1)
@@ -684,11 +757,13 @@ public final class MainActivity extends Design {
               }
               String id = Net.mac(field.getText().toString());
               if (id.isEmpty()) {
-                field.setError("请输入有效的 6 组十六进制地址");
+                error.setText(R.string.invalid_bssid);
+                error.setVisibility(View.VISIBLE);
                 return;
               }
               if (!snap.permits(id)) {
-                field.setError("该地址属于其他网络或加密方式不同");
+                error.setText(R.string.wrong_network);
+                error.setVisibility(View.VISIBLE);
                 return;
               }
               picked = true;
@@ -702,7 +777,7 @@ public final class MainActivity extends Design {
   private void changed() {
     picked = false;
     sync(false);
-    showMessage("连接已经变化", "为避免改错网络，这次未保存。请核对当前 Wi-Fi 后重新选择。");
+    showMessage(getString(R.string.changed), getString(R.string.changed_info));
   }
 
   private void prompt() {
@@ -714,36 +789,39 @@ public final class MainActivity extends Design {
         strong = ready() && !preferSystem;
     LinearLayout group = box(false);
     group.setPadding(d(22), d(8), d(22), 0);
-    stack(group, label(expected.name + "  ·  " + Net.label(expected.security), 16, INK, true), 0);
-    stack(group, label(auto ? "由手机自动选择接入点" : choice, 16, JADE, true), 5);
+    stack(
+        group, label(expected.name + "  ·  " + securityLabel(expected.security), 16, INK, true), 0);
+    stack(group, label(auto ? getString(R.string.auto_choice) : choice, 16, JADE, true), 5);
     if (!auto && !expected.points.containsKey(choice))
-      stack(group, label("未搜到这个地址。若填错或不在覆盖范围内，手机可能掉线。", 13, AMBER, false), 9);
+      stack(group, label(getString(R.string.unseen), 13, AMBER, false), 9);
     stack(
         group,
         label(
-            strong ? "用 Shizuku 更新并核对已保存的配置。" : "由手机系统确认。若提示同名网络已存在，请改用 Shizuku。",
+            strong ? getString(R.string.using_shizuku) : getString(R.string.using_system),
             13,
             MUTED,
             false),
         9);
     final EditText secret;
     if (keyed) {
-      stack(group, label("请输入此网络的 Wi-Fi 密码。输错可能导致断网。密码不会保存在本应用内。", 13, MUTED, false), 7);
-      secret = input("Wi-Fi 密码", true);
+      stack(group, label(getString(R.string.password_note), 13, MUTED, false), 7);
+      secret = input(getString(R.string.password_hint), true);
       stack(group, secret, 10);
     } else {
       secret = null;
-      stack(group, label("此网络不使用密码，请确认接入点可信。", 13, AMBER, false), 9);
+      stack(group, label(getString(R.string.open_warning), 13, AMBER, false), 9);
     }
+    TextView error = keyed ? inlineError(group, secret) : null;
     ScrollView wrap = new ScrollView(this);
     wrap.addView(group);
     AlertDialog dialog =
         new AlertDialog.Builder(this)
-            .setTitle(auto ? "恢复自动漫游" : "固定接入点")
+            .setTitle(auto ? getString(R.string.restore_auto) : getString(R.string.pin_title))
             .setView(wrap)
-            .setNegativeButton("取消", null)
-            .setNeutralButton("切换方式", (d, w) -> method())
-            .setPositiveButton(strong ? "保存" : "继续", null)
+            .setNegativeButton(R.string.cancel, null)
+            .setNeutralButton(R.string.change_method, (d, w) -> method())
+            .setPositiveButton(
+                strong ? getString(R.string.save) : getString(R.string.proceed), null)
             .create();
     dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
     if (keyed) dialog.setOnDismissListener(x -> secret.getText().clear());
@@ -760,11 +838,12 @@ public final class MainActivity extends Design {
               }
               String pw = keyed ? secret.getText().toString() : "";
               if (!Net.validPassword(expected.security, pw)) {
-                if (secret != null)
-                  secret.setError(
-                      expected.security == Net.SAE
-                          ? "请输入 1 至 63 位英文、数字或符号"
-                          : "请输入 8 至 63 位英文、数字或符号");
+                if (error != null) {
+                  error.setText(
+                      getString(R.string.password_length, expected.security == Net.SAE ? 1 : 8));
+                  error.setVisibility(View.VISIBLE);
+                  wrap.post(() -> wrap.fullScroll(View.FOCUS_DOWN));
+                }
                 return;
               }
               if (keyed) secret.getText().clear();
@@ -807,7 +886,7 @@ public final class MainActivity extends Design {
                     startActivityForResult(LocalWifi.settingsIntent(expected, choice, pw), SYSTEM);
                   } catch (Exception e) {
                     submitted = "";
-                    showMessage("系统入口不可用", "请使用 Shizuku 修改已保存的连接。");
+                    showMessage(getString(R.string.no_system), getString(R.string.prefer_shizuku));
                   }
                   render();
                   return;
@@ -820,17 +899,16 @@ public final class MainActivity extends Design {
                 if ("verified".equals(outcome)) {
                   picked = false;
                   showMessage(
-                      "已保存并核对",
-                      expected.name
-                          + "\n"
-                          + (Net.AUTO.equals(choice) ? "已恢复自动漫游。" : "已固定到 " + choice + "。")
-                          + "\n\n请开关一次手机 Wi-Fi，再核对顶部的实际连接。");
+                      getString(R.string.verified),
+                      Net.AUTO.equals(choice)
+                          ? getString(R.string.saved_auto, expected.name)
+                          : getString(R.string.saved_address, expected.name, choice));
                 } else if ("unreadable".equals(outcome)) {
-                  showMessage("未修改", "无法确认当前网络的已保存配置。请检查此网络是否已保存，以及 Shizuku 授权。");
+                  showMessage(getString(R.string.unchanged), getString(R.string.profile_missing));
                 } else if ("mismatch".equals(outcome)) {
-                  showMessage("未修改", "目标地址的网络名称或加密方式不匹配。请刷新列表后重新选择。");
+                  showMessage(getString(R.string.unchanged), getString(R.string.mismatch));
                 } else {
-                  showMessage("未确认保存", "请核对系统固定地址。若手机未接受更改，请检查网络类型、Shizuku 和 Wi-Fi 密码。");
+                  showMessage(getString(R.string.not_verified), getString(R.string.verify_failed));
                 }
                 sync(false);
                 render();
@@ -850,24 +928,24 @@ public final class MainActivity extends Design {
     int value = values == null || values.isEmpty() ? -1 : values.get(0);
     if (result == RESULT_OK && value == Settings.ADD_WIFI_RESULT_SUCCESS) {
       showMessage(
-          "系统已接收配置",
-          "操作目标为 "
-              + (Net.AUTO.equals(address) ? "自动漫游" : address)
-              + "。请重新开关 Wi-Fi，核对实际连接。要确认固定设置是否保留，请启用 Shizuku 读回。");
+          getString(R.string.system_accepted),
+          getString(
+              R.string.system_result,
+              Net.AUTO.equals(address) ? getString(R.string.automatic) : address));
     } else if (value == Settings.ADD_WIFI_RESULT_ALREADY_EXISTS) {
       new AlertDialog.Builder(this)
-          .setTitle("同名网络已存在")
-          .setMessage("系统跳过了这次更新。用 Shizuku 可直接修改已有连接。")
-          .setNegativeButton("返回", null)
-          .setNeutralButton("其他方法", (d, w) -> fallback())
+          .setTitle(R.string.exists)
+          .setMessage(R.string.skipped)
+          .setNegativeButton(R.string.back, null)
+          .setNeutralButton(R.string.more, (d, w) -> fallback())
           .setPositiveButton(
-              "用 Shizuku",
+              R.string.via_shizuku,
               (d, w) -> {
                 preferSystem = false;
                 if (ready()) render();
                 else authorize();
               })
           .show();
-    } else showMessage("未确认保存", "操作已取消，或手机系统不支持这种修改方式。可启用 Shizuku 后重试。");
+    } else showMessage(getString(R.string.not_verified), getString(R.string.canceled));
   }
 }

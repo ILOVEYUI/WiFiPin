@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="grant_missing">未授權 Shizuku</string>
+    <string name="grant_missing_info">仍可透過系統設定儲存。如要讀取固定設定，請在 Shizuku 的授權管理中允許 WiFiPin。</string>
+    <string name="access_denied">存取遭拒。請確認 Shizuku 已授權 WiFiPin。</string>
+    <string name="probe_failed">無法讀取系統 Wi-Fi 指令。請確認 Shizuku 正在執行，然後重新連線。</string>
+    <string name="reconnect">連線狀態已變更，請重新連線。</string>
+    <string name="timeout">讀取 Wi-Fi 指令逾時，請重新連線。</string>
+    <string name="use_shizuku">使用 Shizuku</string>
+    <string name="shizuku_instructions">建議使用 Shizuku 修改已儲存的 Wi-Fi。先透過無線偵錯配對並啟動服務，再回到這裡授權。\n\n手機重新開機後，可能需要重新啟動服務才能修改設定。已儲存的固定設定不需要服務持續執行。</string>
+    <string name="cancel">取消</string>
+    <string name="open_shizuku">開啟 Shizuku</string>
+    <string name="shizuku_missing">找不到 Shizuku</string>
+    <string name="shizuku_install">請先安裝 Shizuku，或改用系統設定儲存網路。</string>
+    <string name="grant_error">暫時無法授權</string>
+    <string name="grant_manually">請在 Shizuku 的授權管理中允許 WiFiPin，然後回到此頁面。</string>
+    <string name="settings_error">無法開啟設定</string>
+    <string name="settings_manually">請從手機設定手動開啟對應頁面。</string>
+
+    <string name="scan_permission">取得存取點清單</string>
+    <string name="scan_permission_info">一般模式需要精確位置權限才能讀取 BSSID。只顯示與目前網路相符的存取點，不儲存掃描記錄。也可透過 Shizuku 讀取。</string>
+    <string name="not_now">暫不開啟</string>
+    <string name="app_settings">應用程式設定</string>
+    <string name="read_failed">讀取失敗。請檢查 Shizuku 服務，或改用系統設定。</string>
+
+    <string name="help">使用說明</string>
+    <string name="current_wifi">目前的 Wi-Fi</string>
+    <string name="pinned">已固定</string>
+    <string name="automatic">自動漫遊</string>
+    <string name="connected">已連線</string>
+    <string name="pending">待讀取</string>
+    <string name="reading">正在讀取目前的網路…</string>
+    <string name="grant_to_read">授權後自動辨識目前的 Wi-Fi</string>
+    <string name="no_connection">目前找不到有效的 Wi-Fi 連線</string>
+    <string name="saved_pin">系統固定</string>
+    <string name="unavailable">未讀到設定</string>
+    <string name="needs_shizuku">需要 Shizuku</string>
+    <string name="shizuku_connected">Shizuku 已連線</string>
+    <string name="connecting">正在連線…</string>
+    <string name="retry_shizuku">重試 Shizuku</string>
+    <string name="authorize_shizuku">授權 Shizuku</string>
+    <string name="enable_shizuku">啟用 Shizuku</string>
+    <string name="wifi_settings">Wi-Fi 設定</string>
+    <string name="ap_count">同名存取點 (%1$d)</string>
+
+    <string name="choose_ap">選擇存取點</string>
+    <string name="refreshing">正在重新整理…</string>
+    <string name="allow_scan">允許掃描</string>
+    <string name="location_on">開啟定位</string>
+    <string name="refresh">重新整理</string>
+    <string name="connect_first">連上 Wi-Fi 後重新整理</string>
+    <string name="access_first">先允許讀取連線資訊</string>
+    <string name="connect_tip">請在手機設定中連上要管理的 Wi-Fi。若已固定的存取點離線，請先確認知道密碼，再從設定中忘記此網路並重新加入。</string>
+    <string name="access_tip">授權 Shizuku 即可讀取並修改已儲存的連線。也可以點「允許掃描」，在使用期間授予精確位置權限並開啟定位，查看同名存取點。</string>
+    <string name="unsupported">此網路使用企業驗證、舊式加密或無法辨識的安全類型。只能檢視目前的連線。</string>
+    <string name="different_pin">目前的連線與固定位址不同。請關閉再開啟 Wi-Fi，然後重新整理。</string>
+    <string name="one_ap">只找到一個存取點。靠近其他存取點後可重新整理。</string>
+    <string name="enter_manually">＋ 手動輸入 BSSID</string>
+    <string name="network_tip">只修改目前的網路。即使名稱相同也請核對位址。離開固定存取點的涵蓋範圍時，可能會中斷連線。</string>
+
+    <string name="auto_info">解除限制，讓手機選擇存取點</string>
+    <string name="not_scanned">尚未掃描</string>
+    <string name="not_found">尚未偵測到</string>
+    <string name="current_details">目前 · %1$s</string>
+    <string name="pinned_details">固定 · %1$s</string>
+    <string name="privacy">只在本機處理，不保留掃描記錄</string>
+    <string name="not_editable">無法修改此網路</string>
+    <string name="method_system">系統確認</string>
+    <string name="method_summary">%1$s · %2$s   ›</string>
+    <string name="saving">正在儲存…</string>
+    <string name="waiting">等待連接 Wi-Fi</string>
+    <string name="view_only">僅供檢視</string>
+    <string name="auto_enabled">已恢復自動漫遊</string>
+    <string name="restore_auto">恢復自動漫遊</string>
+    <string name="already_pinned">已固定此存取點</string>
+    <string name="pin_current">固定目前的存取點</string>
+    <string name="pin_selected">固定所選的存取點</string>
+
+    <string name="mode_shizuku">使用 Shizuku 修改已儲存的連線</string>
+    <string name="mode_system">透過系統設定新增網路</string>
+    <string name="mode_help">如何在沒有 Shizuku 時切換？</string>
+    <string name="choose_method">選擇儲存方式</string>
+    <string name="system_title">透過系統確認</string>
+    <string name="system_info">部分 Android 系統會略過同名網路的更新。如果系統提示網路已存在，請使用 Shizuku 直接修改。\n\n若固定的存取點離線，請先確認知道密碼，再忘記此網路並重新加入。忘記網路會清除該網路的自訂設定。</string>
+    <string name="help_body">1  自動辨識\n連上要管理的 Wi-Fi。授權 Shizuku，或允許精確位置並開啟定位，以查看目前的位址和安全類型相容的同名存取點。\n\n2  固定或更換\n選擇可信的位址後確認儲存。建議使用 Shizuku 修改已儲存的網路。應用程式不儲存密碼。支援 WPA2、WPA3 個人網路、開放及增強開放網路，視裝置而定。\n\n3  核對與恢復\n重新開關 Wi-Fi，核對目前連線與系統固定位址。若要解除，請選「自動漫遊」。存取點離線時，請先確認知道密碼，再忘記網路並重新加入。\n\n切換網路會重設未提交的選擇。已儲存的設定仍保留在各自的網路中。</string>
+
+    <string name="enter_bssid">輸入 BSSID</string>
+    <string name="select">選擇</string>
+    <string name="invalid_bssid">請輸入有效的 6 組十六進位數字</string>
+    <string name="wrong_network">此位址屬於其他網路或加密方式不同</string>
+    <string name="changed">連線已變更</string>
+    <string name="changed_info">這次沒有儲存。請確認目前的 Wi-Fi 後重新選擇。</string>
+    <string name="auto_choice">讓手機自動選擇存取點</string>
+    <string name="unseen">未偵測到此位址。若輸入錯誤或超出涵蓋範圍，手機可能會斷線。</string>
+    <string name="using_shizuku">使用 Shizuku 更新並核對已儲存的設定。</string>
+    <string name="using_system">由手機系統確認。若提示同名網路已存在，請改用 Shizuku。</string>
+    <string name="password_note">請輸入此網路的 Wi-Fi 密碼。密碼錯誤可能導致斷線。應用程式不會儲存密碼。</string>
+    <string name="password_hint">Wi-Fi 密碼</string>
+    <string name="open_warning">此網路不使用密碼，請確認存取點可信。</string>
+    <string name="pin_title">固定存取點</string>
+    <string name="change_method">切換方式</string>
+    <string name="save">儲存</string>
+    <string name="proceed">繼續</string>
+    <string name="password_length">請輸入 %1$d 至 63 個英文字母、數字或符號</string>
+    <string name="no_system">系統設定無法使用</string>
+    <string name="prefer_shizuku">請使用 Shizuku 修改已儲存的連線。</string>
+
+    <string name="verified">已儲存並核對</string>
+    <string name="saved_auto">%1$s\n已恢復自動漫遊。\n\n請重新開關 Wi-Fi，然後核對上方的實際連線。</string>
+    <string name="saved_address">%1$s\n已固定到 %2$s。\n\n請重新開關 Wi-Fi，然後核對上方的實際連線。</string>
+    <string name="unchanged">未修改</string>
+    <string name="profile_missing">無法確認目前網路的設定。請檢查是否已儲存此網路，並確認 Shizuku 授權。</string>
+    <string name="mismatch">目標位址的網路名稱或加密方式不符。請重新整理清單後再選擇。</string>
+    <string name="not_verified">無法確認是否已儲存</string>
+    <string name="verify_failed">請核對系統固定位址。若沒有變更，請檢查安全類型、Shizuku 授權與 Wi-Fi 密碼。</string>
+    <string name="system_accepted">系統已接收設定</string>
+    <string name="system_result">目標設定為 %1$s。請重新開關 Wi-Fi 以核對實際連線。若要確認固定設定是否保留，請啟用 Shizuku 讀取。</string>
+    <string name="exists">同名網路已存在</string>
+    <string name="skipped">系統略過了此次更新。使用 Shizuku 可直接修改已儲存的連線。</string>
+    <string name="back">返回</string>
+    <string name="more">其他方法</string>
+    <string name="via_shizuku">使用 Shizuku</string>
+    <string name="canceled">操作已取消或手機不支援這種修改方式。可啟用 Shizuku 後重試。</string>
+
+    <string name="ok">知道了</string>
+    <string name="open_security">開放</string>
+    <string name="enhanced_open">增強開放</string>
+    <string name="read_only">唯讀</string>
+    <string name="band_unknown">頻段未知</string>
+    <string name="channel">頻道 %1$d</string>
+    <string name="check_label">唯讀連線檢查</string>
+</resources>

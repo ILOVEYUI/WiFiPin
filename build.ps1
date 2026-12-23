@@ -10,8 +10,9 @@ $cp=(@($android,"$base\deps\annotation.jar")+$libs) -join ';'
 function Run-Step { $cmd,$rest=$args; & $cmd @rest; if($LASTEXITCODE -ne 0){throw "Build failed: $cmd"} }
 $null=New-Item -ItemType Directory -Path "$build\classes","$build\dex" -Force
 Run-Step "$bt\aapt2.exe" compile --dir "$base\app\res" -o "$build\resources.zip"
-Run-Step "$bt\aapt2.exe" link -o "$build\raw.apk" --manifest "$base\app\AndroidManifest.xml" -I $android --min-sdk-version 30 --target-sdk-version 36 "$build\resources.zip"
+Run-Step "$bt\aapt2.exe" link -o "$build\raw.apk" --manifest "$base\app\AndroidManifest.xml" -I $android --min-sdk-version 30 --target-sdk-version 36 --java "$build\generated" "$build\resources.zip"
 $sources=@(Get-ChildItem -Path "$base\app\src\*.java" -File | Select-Object -ExpandProperty FullName)
+$sources+=@(Get-ChildItem -LiteralPath "$build\generated" -Recurse -Filter R.java -File | Select-Object -ExpandProperty FullName)
 Run-Step javac.exe -J-Xmx192m '-J-Duser.language=en' -encoding UTF-8 --release 11 '-proc:none' '-g:lines,source' -classpath $cp -d "$build\classes" @sources
 Run-Step jar.exe --create --file "$build\classes.jar" -C "$build\classes" .
 Run-Step java.exe -Xmx224m -cp "$bt\lib\d8.jar"  'com.android.tools.r8.D8' --min-api 30 --release --lib $android --classpath "$base\deps\annotation.jar" --output "$build\dex" "$build\classes.jar" @libs
