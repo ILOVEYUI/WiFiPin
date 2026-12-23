@@ -1,0 +1,37 @@
+# Local SDK, build tools and downloads
+/sdk/
+/build/
+/testBuild/
+/deps/*
+!/deps/Shizuku-LICENSE.txt
+/.gradle/
+**/local.properties
+# Local signing material
+/signing/
+*.pass
+*.p12
+*.jks
+*.keystore
+*.pem
+*.key
+*.pfx
+*.der
+.env
+.env.*
+# Generated files
+*.aab
+*.apk
+*.idsig
+*.apks
+*.jar
+*.aar
+*.class
+*.dex
+*.log
+*.zip
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
